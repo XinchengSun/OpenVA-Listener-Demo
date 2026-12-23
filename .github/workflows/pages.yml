@@ -7,7 +7,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
-concurrency: pages
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   assemble:
     runs-on: ubuntu-latest
@@ -17,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble verified media
         run: |
-          mkdir public
+          mkdir -p public previews
           cp index.html *.jpg public/
           jq -r '.[] | [.file, .url, .sha256] | @tsv' media.json | while IFS=$'\t' read -r file url digest; do
             curl --fail --location --retry 4 --silent --show-error "$url" -o "public/$file"
@@ -28,14 +30,26 @@ jobs:
         with:
           path: previews
           key: listener-previews-${{ hashFiles('media.json', 'scripts/make_previews.py') }}
-      - name: Encode and check low-bandwidth playback copies
+      - name: Restore or encode low-bandwidth playback copies
         if: steps.previews.outputs.cache-hit != 'true'
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
+          mkdir -p previews
+          NEED_ENCODE=0
+          jq -r '.[].file' media.json | while IFS= read -r file; do
+            stream="${file%.mp4}-stream.mp4"
+            if ! curl --fail --location --retry 2 --silent "https://xinchengsun.github.io/OpenVA-Listener-Demo/$stream" -o "previews/$stream"; then
+              rm -f "previews/$stream"
+              exit 1
+            fi
+          done || NEED_ENCODE=1
+          if [ "$NEED_ENCODE" = "1" ]; then
+            if ! command -v ffmpeg >/dev/null; then
+              export DEBIAN_FRONTEND=noninteractive
+              sudo -E apt-get update -qq
+              sudo -E apt-get install -y -qq ffmpeg
+            fi
+            python3 scripts/make_previews.py
           fi
-          python3 scripts/make_previews.py
       - run: cp previews/*-stream.mp4 public/
       - name: Assemble the five listener comparisons
         run: |
