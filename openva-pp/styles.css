@@ -1,0 +1,1142 @@
+/* Hallmark · shape: Long Document · genre: modern-minimal · theme: Academic Porcelain (custom by user reference thinking-with-video.github.io) · job: listen · draw: custom
+ * hero: Banner · nav: edge-aligned · footer: colophon · imagery: third-person live hero slot, TPAMI paper figures, 2x2 highlight slots, and compact 6-case gallery · signature: crisp white academic paper masthead with color-coded research modules and live third-person showcase
+ * axes: light/grotesk-sans/cobalt-multi · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, shrank curated cases into a compact 6-card strip so the paper title, TL;DR, third-person live demo, paper walkthrough video, and real TPAMI benchmarks lead the page */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ---------- Academic Paper Base Typography ---------- */
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.62;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: var(--text-display);
+  max-width: 28ch;
+}
+
+h2 {
+  font-size: var(--text-section);
+  max-width: 34ch;
+}
+
+h3 {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-accent-2);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.container {
+  max-width: var(--container);
+  padding-inline: var(--gutter);
+  min-width: 0;
+}
+
+main,
+section {
+  min-width: 0;
+}
+
+/* ---------- Skip Link ---------- */
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-radius: var(--radius-inner);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.skip:focus-visible {
+  top: var(--space-md);
+}
+
+/* ---------- Minimal Academic Top Navigation ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  height: var(--nav-height);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.nav__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.nav__brand {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.nav__brand:hover {
+  text-decoration: none;
+  color: var(--color-accent);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.nav__links a {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.nav__links a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* ---------- Academic Masthead & Hero (Reference: thinking-with-video.github.io) ---------- */
+.masthead {
+  padding-block: var(--space-lg) var(--space-xl);
+  background: linear-gradient(to bottom, var(--color-paper-2), var(--color-paper));
+  color: var(--color-ink);
+}
+
+.masthead__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.masthead__title {
+  color: var(--color-accent);
+  margin-inline: auto;
+  max-width: 30ch;
+}
+
+.masthead__authors {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink);
+  max-width: 60ch;
+}
+
+.masthead__affil {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  max-width: 66ch;
+}
+
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.pill-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.pill-btn:hover {
+  text-decoration: none;
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.pill-btn:active {
+  transform: translateY(0);
+}
+
+.pill-btn:disabled,
+.pill-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pill-btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-btn--primary:hover {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+
+/* TL;DR block (compact academic summary so Hero Demo sits above the fold) */
+.tldr {
+  margin: 0 auto var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.tldr__head {
+  display: inline;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-right: var(--space-xs);
+}
+
+.tldr__text {
+  display: inline;
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+  max-width: none;
+}
+
+.hl-cobalt {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.hl-teal {
+  color: var(--color-teal);
+  font-weight: 600;
+}
+
+.hl-crimson {
+  color: var(--color-crimson);
+  font-weight: 600;
+}
+
+/* ---------- Hero Featured Stage: Main Third-Person Live Demo ---------- */
+.hero-demo {
+  margin: 0 auto;
+  width: 100%;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-demo__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.4;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+  overflow: hidden;
+}
+
+.hero-demo__stage > video.slot-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: var(--z-raised);
+}
+
+.hero-demo__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  width: 100%;
+  height: 100%;
+}
+
+.hero-demo__camera {
+  position: relative;
+  height: 100%;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+  overflow: hidden;
+  border-right: var(--rule-hair) solid var(--color-stage-2);
+  cursor: pointer;
+}
+
+.hero-demo__camera video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.hero-demo__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  background: var(--color-stage-2);
+  color: var(--color-stage-ink);
+  min-width: 0;
+}
+
+.hero-demo__panel-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-stage-ink);
+  margin-bottom: var(--space-xs);
+}
+
+.hero-demo__panel-desc {
+  font-size: var(--text-sm);
+  color: var(--color-stage-muted);
+}
+
+.spec-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-block: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-stage);
+}
+
+.spec-list dt {
+  font-size: var(--text-sm);
+  color: var(--color-stage-muted);
+}
+
+.spec-list dd {
+  margin: 0;
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-stage-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.hero-demo__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.hero-demo__caption {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.hero-demo__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-inner);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.ctrl-btn:hover {
+  border-color: var(--color-accent);
+  background: var(--color-paper-2);
+}
+
+.ctrl-btn:disabled,
+.ctrl-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ctrl-btn--dark {
+  border-color: var(--color-stage-muted);
+  color: var(--color-stage-ink);
+}
+
+.ctrl-btn--dark:hover {
+  border-color: var(--color-stage-ink);
+  background: var(--color-stage);
+}
+
+/* ---------- Academic Section Cadence ---------- */
+.section {
+  padding-block: var(--space-3xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.section--alt {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.section-header__title {
+  color: var(--color-ink);
+  position: relative;
+  padding-bottom: var(--space-sm);
+}
+
+.section-header__title::after {
+  content: "";
+  display: block;
+  width: var(--space-xl);
+  height: var(--rule-bar);
+  margin: var(--space-sm) auto 0;
+  background: var(--color-accent);
+}
+
+.section-header__sub {
+  font-size: var(--text-md);
+  color: var(--color-muted);
+  max-width: 60ch;
+}
+
+/* ---------- Region 1: Third-Person Highlight Demonstrations (Compact 2x2 Grid) ---------- */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.highlight-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.highlight-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+
+.tone-teal .highlight-card__title { color: var(--color-teal); }
+.tone-cobalt .highlight-card__title { color: var(--color-accent); }
+.tone-crimson .highlight-card__title { color: var(--color-crimson); }
+.tone-ochre .highlight-card__title { color: var(--color-ochre); }
+
+.highlight-card__slot {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.highlight-card__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+  overflow: hidden;
+}
+
+.highlight-card__stage > video.slot-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: var(--z-raised);
+}
+
+.highlight-card__preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.highlight-card__video-box {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+  cursor: pointer;
+}
+
+.highlight-card__video-box video,
+.highlight-card__video-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.highlight-card__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+}
+
+.highlight-card__pair img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.highlight-card__stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-md);
+  background: var(--color-stage-2);
+  color: var(--color-stage-ink);
+  min-width: 0;
+}
+
+.highlight-card__foot {
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+/* ---------- Region 2: Dedicated Paper Walkthrough Video ---------- */
+.walkthrough-card {
+  margin: 0 auto;
+  width: 100%;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.walkthrough-card__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  overflow: hidden;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.walkthrough-card__stage > video.slot-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+  z-index: var(--z-raised);
+}
+
+.walkthrough-card__poster {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+}
+
+.walkthrough-card__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.walkthrough-chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.walkthrough-chapters li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-lg);
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+
+.walkthrough-chapters li:first-child {
+  border-left: 0;
+}
+
+.walkthrough-chapters__time {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.walkthrough-chapters__name {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.walkthrough-chapters__desc {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* ---------- Region 3: Compact Curated Avatar Cases (Space-disciplined 3x2) ---------- */
+.cases-compact {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.case-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  min-width: 0;
+}
+
+.case-tile:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.case-tile__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.case-tile__frame {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+}
+
+.case-tile__frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.case-tile__meta {
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.case-tile__title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.case-tile__note {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* ---------- Section 4: Verbatim Paper Abstract & Method Overview ---------- */
+.abstract-body {
+  max-width: 74ch;
+  margin: 0 auto var(--space-2xl);
+  font-size: var(--text-lg);
+  line-height: 1.72;
+  color: var(--color-ink-2);
+  text-align: left;
+}
+
+.abstract-body p + p {
+  margin-top: var(--space-md);
+}
+
+.figure-card {
+  margin: 0 auto var(--space-xl);
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.figure-card img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-inner);
+}
+
+.figure-card figcaption {
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  max-width: 90ch;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.pillar {
+  padding: var(--space-lg);
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.pillar h3 {
+  margin-bottom: var(--space-xs);
+}
+
+.pillar--teal h3 { color: var(--color-teal); }
+.pillar--cobalt h3 { color: var(--color-accent); }
+
+.pillar p {
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+}
+
+/* ---------- Section 5: Benchmarks Leaderboard & Qualitative Switcher ---------- */
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.leaderboard {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.leaderboard thead th {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-align: right;
+  padding: var(--space-sm);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  white-space: nowrap;
+}
+
+.leaderboard thead th:first-child {
+  text-align: left;
+  padding-left: var(--space-md);
+}
+
+.leaderboard thead th:last-child,
+.leaderboard tbody td:last-child {
+  padding-right: var(--space-md);
+}
+
+.leaderboard tbody td {
+  padding: var(--space-xs) var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.leaderboard tbody td:first-child {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-align: left;
+  color: var(--color-ink);
+  padding-left: var(--space-md);
+}
+
+.leaderboard tbody tr.is-ours td {
+  background: var(--color-crimson-soft);
+  color: var(--color-crimson);
+  font-weight: 600;
+}
+
+.qual-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.seg-tabs {
+  display: inline-flex;
+  gap: var(--space-xs);
+  padding: var(--space-2xs);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border-radius: var(--radius-pill);
+}
+
+.seg-tab {
+  min-height: 40px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.seg-tab[aria-selected="true"] {
+  background: var(--color-sheet);
+  color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.seg-tab:disabled,
+.seg-tab[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- Section 6: BibTeX & Academic Footer ---------- */
+.citation-box {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.citation-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.citation-box__label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+.citation-box__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.citation-box__status {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-teal);
+  min-height: 1lh;
+}
+
+.citation-box pre {
+  margin: 0;
+  padding: var(--space-lg);
+  overflow-x: auto;
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-ink-2);
+}
+
+.footer {
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+/* ---------- Cinema Lightbox Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  background: var(--color-backdrop);
+  color: var(--color-stage-ink);
+}
+
+.modal__panel {
+  width: min(980px, 100%);
+  background: var(--color-stage-2);
+  color: var(--color-stage-ink);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-stage);
+}
+
+.modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-stage);
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-stage-ink);
+}
+
+.modal__video {
+  width: 100%;
+  max-height: 76dvh;
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 60rem) {
+  .hero-demo__stage {
+    aspect-ratio: auto;
+  }
+
+  .hero-demo__layout,
+  .highlights-grid,
+  .pillars-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-demo__camera {
+    aspect-ratio: 16 / 10;
+    border-right: 0;
+    border-bottom: var(--rule-hair) solid var(--color-stage);
+  }
+
+  .cases-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .walkthrough-chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .walkthrough-chapters li {
+    border-left: 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .nav__links {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pill-btn {
+    padding: 0 var(--space-sm);
+    font-size: var(--text-xs);
+  }
+
+  .seg-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    border-radius: var(--radius-card);
+  }
+
+  .seg-tab {
+    flex: 1 1 150px;
+    white-space: normal;
+    text-align: center;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .cases-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .highlight-card__stage {
+    aspect-ratio: auto;
+  }
+
+  .highlight-card__preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlight-card__video-box {
+    aspect-ratio: 16 / 10;
+  }
+
+  .walkthrough-chapters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-demo__bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

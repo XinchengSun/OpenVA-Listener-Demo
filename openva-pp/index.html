@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta
+      name="description"
+      content="OpenVA++: Toward Efficient and Natural Full-Duplex Audiovisual Dialogue. Role-gated active listening and single-GPU 12 GB real-time streaming."
+    />
+    <title>OpenVA++: Toward Efficient and Natural Full-Duplex Audiovisual Dialogue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="container nav__inner">
+        <a class="nav__brand" href="#main" aria-label="OpenVA++ home">OpenVA++</a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#live-demos">Third-person demos</a>
+          <a href="#paper-video">Paper walkthrough</a>
+          <a href="#cases">Cases</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Masthead + TL;DR + Primary Third-Person Hero Demo -->
+      <section class="masthead">
+        <div class="container">
+          <div class="masthead__header">
+            <h1 class="masthead__title">
+              OpenVA++: Toward Efficient and Natural Full-Duplex Audiovisual Dialogue
+            </h1>
+            <p class="masthead__authors">
+              Anonymous Authors
+            </p>
+            <p class="masthead__affil">
+              TPAMI manuscript preview &middot; author list updated upon public release
+            </p>
+            <div class="pill-bar">
+              <a class="pill-btn pill-btn--primary" href="#paper-video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Paper video
+              </a>
+              <a class="pill-btn" href="https://github.com/XinchengSun/OpenVA-Dialogue" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                Code
+              </a>
+              <a class="pill-btn" href="https://github.com/Aent-8/Openva-Dialogue-GPT-Live" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                GPT-Live runtime
+              </a>
+              <a class="pill-btn" href="https://huggingface.co/datasets/xinxin713/openva-listener-494" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></svg>
+                Listener-494
+              </a>
+              <a class="pill-btn" href="https://huggingface.co/datasets/yangxiaoda/vividhead_hq" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+                VividHead-HQ
+              </a>
+              <a class="pill-btn" href="#citation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19h16M4 15h10M4 11h16M4 7h10"/></svg>
+                Citation
+              </a>
+            </div>
+          </div>
+
+          <div class="tldr">
+            <span class="tldr__head">TL;DR:</span>
+            <p class="tldr__text">
+              <span class="hl-cobalt">OpenVA++</span> pairs
+              <span class="hl-teal">Role-Gated Listener Adaptation (RGLA)</span> with an asynchronous single-GPU runtime for natural active listening and sub-second barge-in within
+              <span class="hl-crimson">12&nbsp;GB</span> on one RTX&nbsp;4090.
+            </p>
+          </div>
+
+          <!-- Hero Centerpiece: Primary Third-Person Full-Duplex Recording Slot -->
+          <figure class="hero-demo" data-loop>
+            <div
+              class="hero-demo__stage"
+              data-slot="hero-third-person"
+              data-kind="product"
+              data-alt="Main third-person full-duplex live conversation recording running on a single RTX 4090"
+              data-video=""
+            >
+              <div class="hero-demo__layout">
+                <div
+                  class="hero-demo__camera"
+                  data-open-modal="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
+                  data-modal-title="Full-duplex session preview (Alan Turing)"
+                  data-modal-poster="./posters/alan_turing.jpg"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Open full-duplex preview video"
+                >
+                  <video
+                    id="heroVideo"
+                    src="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
+                    poster="./posters/alan_turing.jpg"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                </div>
+                <div class="hero-demo__panel">
+                  <div>
+                    <div class="hero-demo__panel-title">Main third-person demo slot</div>
+                    <p class="hero-demo__panel-desc">
+                      Reserved for the unedited over-the-shoulder recording showing live listening, speaking, and barge-in on one desktop GPU.
+                    </p>
+                  </div>
+                  <dl class="spec-list">
+                    <div><dt>Full-stack peak</dt><dd>12&nbsp;GB</dd></div>
+                    <div><dt>Renderer peak</dt><dd>2.89&nbsp;GB</dd></div>
+                    <div><dt>Delivered rate</dt><dd>25.0&nbsp;fps</dd></div>
+                    <div><dt>Engine stop</dt><dd>1.1&nbsp;ms</dd></div>
+                    <div><dt>False mouth open</dt><dd>0.00&nbsp;s</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <figcaption class="hero-demo__bar">
+              <span class="hero-demo__caption">
+                Slot <code>hero-third-person</code>: drop <code>recordings/hero_full_duplex.mp4</code> to replace this preview with the main camera recording.
+              </span>
+              <div class="hero-demo__controls">
+                <button class="ctrl-btn" type="button" data-loop-toggle>Play</button>
+                <button class="ctrl-btn" type="button" id="heroMuteToggle" aria-pressed="true">Unmute</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Region 1: Third-Person Highlight Demonstrations (Compact 2x2 Planned Grid) -->
+      <section class="section section--alt" id="live-demos" aria-labelledby="live-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-header__title" id="live-heading">Third-person live demonstrations</h2>
+            <p class="section-header__sub">
+              Four planned desk-camera recordings isolating our core full-duplex capabilities in real time.
+            </p>
+          </div>
+
+          <div class="highlights-grid">
+            <article class="highlight-card tone-teal">
+              <div class="highlight-card__head">
+                <h3 class="highlight-card__title">Active listening (RGLA)</h3>
+                <span class="highlight-card__slot">live-listening</span>
+              </div>
+              <div
+                class="highlight-card__stage"
+                data-slot="live-listening"
+                data-kind="product"
+                data-alt="Third-person recording demonstrating active listening with natural blinks and zero lip bleed"
+                data-video=""
+              >
+                <div class="highlight-card__preview">
+                  <div
+                    class="highlight-card__video-box"
+                    data-open-modal="https://openvadialogue.github.io/video20_seedvr2/british_young_woman_seedvr2.mp4"
+                    data-modal-title="Active listening preview"
+                    data-modal-poster="./posters/british_young_woman.jpg"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Preview active listening video"
+                  >
+                    <video
+                      data-src="https://openvadialogue.github.io/video20_seedvr2/british_young_woman_seedvr2.mp4"
+                      poster="./posters/british_young_woman.jpg"
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                    ></video>
+                  </div>
+                  <div class="highlight-card__stats">
+                    <dl class="spec-list">
+                      <div><dt>Adapter</dt><dd>12,288 params</dd></div>
+                      <div><dt>Gate</dt><dd>Listening only</dd></div>
+                      <div><dt>False open</dt><dd>0.00&nbsp;s</dd></div>
+                      <div><dt>Blind nat.</dt><dd>8.46 / 10</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div class="highlight-card__foot">
+                Continuous user speech while the avatar responds with natural blinks, nods, and closed-mouth stability.
+              </div>
+            </article>
+
+            <article class="highlight-card tone-cobalt">
+              <div class="highlight-card__head">
+                <h3 class="highlight-card__title">Graceful barge-in</h3>
+                <span class="highlight-card__slot">live-bargein</span>
+              </div>
+              <div
+                class="highlight-card__stage"
+                data-slot="live-bargein"
+                data-kind="product"
+                data-alt="Third-person recording demonstrating mid-sentence user interruption with immediate stop"
+                data-video=""
+              >
+                <div class="highlight-card__preview">
+                  <div
+                    class="highlight-card__video-box"
+                    data-open-modal="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
+                    data-modal-title="Graceful barge-in preview"
+                    data-modal-poster="./posters/alan_turing.jpg"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Preview graceful barge-in video"
+                  >
+                    <video
+                      data-src="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
+                      poster="./posters/alan_turing.jpg"
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                    ></video>
+                  </div>
+                  <div class="highlight-card__stats">
+                    <dl class="spec-list">
+                      <div><dt>Engine stop</dt><dd>1.1&nbsp;ms</dd></div>
+                      <div><dt>Fade tail</dt><dd>0.40&nbsp;s</dd></div>
+                      <div><dt>Resp. TTFA</dt><dd>1.19&nbsp;s</dd></div>
+                      <div><dt>Echo triggers</dt><dd>0</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div class="highlight-card__foot">
+                Mid-sentence interruption stops speech with a 0.40&nbsp;s half-cosine tail while keeping motion history continuous.
+              </div>
+            </article>
+
+            <article class="highlight-card tone-crimson">
+              <div class="highlight-card__head">
+                <h3 class="highlight-card__title">Zero-shot avatar and voice</h3>
+                <span class="highlight-card__slot">live-custom</span>
+              </div>
+              <div
+                class="highlight-card__stage"
+                data-slot="live-custom"
+                data-kind="product"
+                data-alt="Third-person recording showing single portrait image and voice reference onboarding"
+                data-video=""
+              >
+                <div class="highlight-card__preview">
+                  <div class="highlight-card__video-box">
+                    <div class="highlight-card__pair">
+                      <img src="./posters/young_woman_2.jpg" width="512" height="512" alt="Reference portrait one" loading="lazy" />
+                      <img src="./posters/twilight_garden_designer.jpg" width="512" height="512" alt="Reference portrait two" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="highlight-card__stats">
+                    <dl class="spec-list">
+                      <div><dt>Portrait</dt><dd>Single image</dd></div>
+                      <div><dt>Voice clone</dt><dd>MeanVC 2, 120&nbsp;ms</dd></div>
+                      <div><dt>Voice ID</dt><dd>0.921</dd></div>
+                      <div><dt>Retraining</dt><dd>None</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div class="highlight-card__foot">
+                Upload one frontal portrait and a short voice reference to launch customized full-duplex dialogue immediately.
+              </div>
+            </article>
+
+            <article class="highlight-card tone-ochre">
+              <div class="highlight-card__head">
+                <h3 class="highlight-card__title">Single-GPU endurance</h3>
+                <span class="highlight-card__slot">live-endurance</span>
+              </div>
+              <div
+                class="highlight-card__stage"
+                data-slot="live-endurance"
+                data-kind="product"
+                data-alt="Third-person recording of a three-minute live session on one RTX 4090 alongside GPU telemetry"
+                data-video=""
+              >
+                <div class="highlight-card__preview">
+                  <div
+                    class="highlight-card__video-box"
+                    data-open-modal="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4"
+                    data-modal-title="Long-horizon endurance preview"
+                    data-modal-poster="./posters/english_girl_1_long.jpg"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Preview long-horizon endurance video"
+                  >
+                    <video
+                      data-src="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4"
+                      poster="./posters/english_girl_1_long.jpg"
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                    ></video>
+                  </div>
+                  <div class="highlight-card__stats">
+                    <dl class="spec-list">
+                      <div><dt>Hardware</dt><dd>1&times;RTX 4090</dd></div>
+                      <div><dt>Full stack</dt><dd>Within 12&nbsp;GB</dd></div>
+                      <div><dt>180&nbsp;s drift</dt><dd>0.0&nbsp;ms</dd></div>
+                      <div><dt>Stalls</dt><dd>0</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div class="highlight-card__foot">
+                Three-minute multi-turn conversation running at steady 25&nbsp;fps with bounded sliding-window memory.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Region 2: Dedicated Paper Walkthrough Video -->
+      <section class="section" id="paper-video" aria-labelledby="walkthrough-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-header__title" id="walkthrough-heading">Paper walkthrough video</h2>
+            <p class="section-header__sub">
+              Dedicated slot for our narrated paper presentation covering motivation, RGLA, single-GPU infra, and ablations.
+            </p>
+          </div>
+
+          <figure class="walkthrough-card">
+            <div
+              class="walkthrough-card__stage"
+              data-slot="paper-walkthrough"
+              data-kind="product"
+              data-alt="Narrated five-minute paper walkthrough video explaining OpenVA++ architecture and benchmarks"
+              data-video=""
+            >
+              <div class="walkthrough-card__poster">
+                <img
+                  src="./figs/fig2_architecture.png"
+                  width="1800"
+                  height="1000"
+                  alt="OpenVA++ training RGLA and single-GPU 12 GB full-duplex architecture overview"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <ol class="walkthrough-chapters" aria-label="Paper presentation outline">
+              <li>
+                <span class="walkthrough-chapters__time">00:00</span>
+                <span class="walkthrough-chapters__name">Motivation</span>
+                <span class="walkthrough-chapters__desc">Two consumer-GPU bottlenecks</span>
+              </li>
+              <li>
+                <span class="walkthrough-chapters__time">01:20</span>
+                <span class="walkthrough-chapters__name">RGLA training</span>
+                <span class="walkthrough-chapters__desc">Self-rollout and velocity distillation</span>
+              </li>
+              <li>
+                <span class="walkthrough-chapters__time">03:10</span>
+                <span class="walkthrough-chapters__name">12 GB runtime</span>
+                <span class="walkthrough-chapters__desc">Async FSM and CUDA Graphs</span>
+              </li>
+              <li>
+                <span class="walkthrough-chapters__time">04:40</span>
+                <span class="walkthrough-chapters__name">Benchmarks</span>
+                <span class="walkthrough-chapters__desc">18-baseline evaluation and ablations</span>
+              </li>
+            </ol>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Region 3: Compact Curated Avatar Cases (6-column strip, zero vertical bloat) -->
+      <section class="section section--alt" id="cases" aria-labelledby="cases-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-header__title" id="cases-heading">Avatar gallery</h2>
+            <p class="section-header__sub">
+              Compact 6-slot gallery filtering out noisy celebrity samples and ready for additional HD-LIA renders.
+            </p>
+          </div>
+
+          <div class="cases-compact">
+            <article class="case-tile">
+              <button
+                class="case-tile__btn"
+                type="button"
+                data-src="https://openvadialogue.github.io/video20_seedvr2/young_woman_2_seedvr2.mp4"
+                data-poster="./posters/young_woman_2.jpg"
+                data-title="Sunlit portrait"
+                aria-label="Play Sunlit portrait"
+              >
+                <div class="case-tile__frame">
+                  <video data-src="https://openvadialogue.github.io/video20_seedvr2/young_woman_2_seedvr2.mp4" poster="./posters/young_woman_2.jpg" muted loop playsinline preload="none"></video>
+                </div>
+              </button>
+              <div class="case-tile__meta">
+                <span class="case-tile__title">Sunlit portrait</span>
+                <span class="case-tile__note">Cinematic</span>
+              </div>
+            </article>
+
+            <article class="case-tile">
+              <button
+                class="case-tile__btn"
+                type="button"
+                data-src="https://openvadialogue.github.io/video20_seedvr2/british_young_woman_seedvr2.mp4"
+                data-poster="./posters/british_young_woman.jpg"
+                data-title="Golden hour"
+                aria-label="Play Golden hour"
+              >
+                <div class="case-tile__frame">
+                  <video data-src="https://openvadialogue.github.io/video20_seedvr2/british_young_woman_seedvr2.mp4" poster="./posters/british_young_woman.jpg" muted loop playsinline preload="none"></video>
+                </div>
+              </button>
+              <div class="case-tile__meta">
+                <span class="case-tile__title">Golden hour</span>
+                <span class="case-tile__note">Full-duplex</span>
+              </div>
+            </article>
+
+            <article class="case-tile">
+              <button
+                class="case-tile__btn"
+                type="button"
+                data-src="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4"
+                data-poster="./posters/english_girl_1_long.jpg"
+                data-title="Long-horizon talk"
+                aria-label="Play Long-horizon talk"
+              >
+                <div class="case-tile__frame">
+                  <video data-src="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4" poster="./posters/english_girl_1_long.jpg" muted loop playsinline preload="none"></video>
+                </div>
+              </button>
+              <div class="case-tile__meta">
+                <span class="case-tile__title">Long-horizon</span>
+                <span class="case-tile__note">Extended</span>
+              </div>
+            </article>
+
+            <article class="case-tile">
+              <button
+                class="case-tile__btn"
+                type="button"
+                data-src="https://openvadialogue.github.io/video20_seedvr2/girl_with_a_pearl_earring_seedvr2.mp4"
+                data-poster="./posters/girl_with_a_pearl_earring.jpg"
+                data-title="Pearl earring"
+                aria-label="Play Pearl earring"
+              >
+                <div class="case-tile__frame">
+                  <video data-src="https://openvadialogue.github.io/video20_seedvr2/girl_with_a_pearl_earring_seedvr2.mp4" poster="./posters/girl_with_a_pearl_earring.jpg" muted loop playsinline preload="none"></video>
+                </div>
+              </button>
+              <div class="case-tile__meta">
+                <span class="case-tile__title">Pearl earring</span>
+                <span class="case-tile__note">Oil painting</span>
+              </div>
+            </article>
+
+            <article class="case-tile">
+              <button
+                class="case-tile__btn"
+                type="button"
+                data-src="https://openvadialogue.github.io/video10/twilight_garden_designer.mp4"
+                data-poster="./posters/twilight_garden_designer.jpg"
+                data-title="Twilight portrait"
+                aria-label="Play Twilight portrait"
+              >
+                <div class="case-tile__frame">
+                  <video data-src="https://openvadialogue.github.io/video10/twilight_garden_designer.mp4" poster="./posters/twilight_garden_designer.jpg" muted loop playsinline preload="none"></video>
+                </div>
+              </button>
+              <div class="case-tile__meta">
+                <span class="case-tile__title">Twilight dusk</span>
+                <span class="case-tile__note">Natural light</span>
+              </div>
+            </article>
+
+            <article class="case-tile">
+              <button
+                class="case-tile__btn"
+                type="button"
+                data-src="https://openvadialogue.github.io/video10/winter_expedition_guide.mp4"
+                data-poster="./posters/winter_expedition_guide.jpg"
+                data-title="Alpine daylight"
+                aria-label="Play Alpine daylight"
+              >
+                <div class="case-tile__frame">
+                  <video data-src="https://openvadialogue.github.io/video10/winter_expedition_guide.mp4" poster="./posters/winter_expedition_guide.jpg" muted loop playsinline preload="none"></video>
+                </div>
+              </button>
+              <div class="case-tile__meta">
+                <span class="case-tile__title">Alpine light</span>
+                <span class="case-tile__note">Outdoor</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Verbatim Paper Abstract & Efficiency Frontier -->
+      <section class="section" id="abstract" aria-labelledby="abstract-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-header__title" id="abstract-heading">Abstract</h2>
+          </div>
+
+          <div class="abstract-body">
+            <p>
+              Recently, real-time audio-to-audiovisual (A2AV) dialogue has attracted widespread attention due to its immersive face-to-face interactivity. However, existing heavyweight DiT-based systems often suffer from a fundamental dilemma between prohibitive memory consumption and real-time responsiveness, which is further exacerbated under consumer-grade GPU deployment. Meanwhile, despite substantial computational resources devoted to learning natural speaking behaviors, prevailing pipelines often overlook the pivotal role of the listener, thereby undermining behavioral realism.
+            </p>
+            <p>
+              To address these challenges, we propose <span class="hl-cobalt">OpenVA++</span>, a unified full-duplex A2AV dialogue framework aimed at delivering natural conversational behaviors under stringent resource constraints. Specifically, we first introduce <span class="hl-teal">Role-Gated Listener Adaptation (RGLA)</span>, which injects a lightweight residual adapter into the interlocutor audio projection and activates it exclusively during listening, thereby cultivating expressive, streaming-consistent listening feedback from curated listener data without compromising speaking fidelity. Furthermore, an <span class="hl-cobalt">asynchronous state-driven runtime</span> with static CUDA Graph replay and sliding-window caching enables real-time full-duplex generation within <span class="hl-crimson">12&nbsp;GB</span> of memory on a single GPU. Extensive experiments against 18 commercial and open-source baselines demonstrate the superiority of OpenVA++ in efficiency, naturalness, and long-horizon stability.
+            </p>
+          </div>
+
+          <figure class="figure-card">
+            <img
+              src="./figs/fig1_performance.png"
+              width="1800"
+              height="900"
+              alt="End-to-end latency versus real-time single-stream peak VRAM and verified listening contrasts across baselines"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Figure 1.</strong> Real-time full-duplex latency versus peak GPU memory frontier and verified single-GPU active-listening contrasts across commercial APIs, multi-GPU diffusion baselines, and consumer-GPU streaming systems.
+            </figcaption>
+          </figure>
+
+          <div class="pillars-grid">
+            <div class="pillar pillar--teal">
+              <h3>1. Role-Gated Listener Adaptation (RGLA)</h3>
+              <p>
+                A zero-initialized rank-8 residual adapter (12,288 parameters) attached exclusively to the interlocutor audio projection and bypassed bit-identically during speaking. Trained on our 494-clip listener corpus with alternating self-rollout to curb error accumulation and conflict-free teacher velocity distillation to preserve blinks.
+              </p>
+            </div>
+            <div class="pillar pillar--cobalt">
+              <h3>2. Asynchronous Single-GPU Full-Duplex Runtime</h3>
+              <p>
+                Unifies streaming speech gating, a four-state duplex FSM with 0.40&nbsp;s graceful barge-in tails, static CUDA Graph replay, 8&nbsp;s to 4&nbsp;s sliding-window audio caching, and zero-overhead HD-LIA rendering into a continuous 25&nbsp;fps pipeline within 12&nbsp;GB on one RTX&nbsp;4090.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Quantitative Benchmarks & Qualitative Comparisons -->
+      <section class="section section--alt" id="benchmarks" aria-labelledby="bench-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-header__title" id="bench-heading">Benchmarks and comparisons</h2>
+            <p class="section-header__sub">
+              Unified evaluation across F2F-100 speaking, 5-face 126&nbsp;s active listening, and 180&nbsp;s long-horizon stability on RTX&nbsp;4090.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="leaderboard">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>VRAM</th>
+                  <th>Warm TTFF</th>
+                  <th>FPS</th>
+                  <th>Sync-C</th>
+                  <th>False open</th>
+                  <th>Blind nat.</th>
+                  <th>180&nbsp;s ID &Delta;</th>
+                  <th>A/V drift</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-ours">
+                  <td>OpenVA++ (Ours, 1&times;4090)</td>
+                  <td>2.89&nbsp;GB</td>
+                  <td>0.03&nbsp;s</td>
+                  <td>25.0</td>
+                  <td>7.26</td>
+                  <td>0.00&nbsp;s</td>
+                  <td>8.46</td>
+                  <td>-0.007</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>AVTR-1 (153M)</td>
+                  <td>4.48&nbsp;GB</td>
+                  <td>0.04&nbsp;s</td>
+                  <td>25.0</td>
+                  <td>5.12</td>
+                  <td>0.12&nbsp;s</td>
+                  <td>7.45</td>
+                  <td>-0.001</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>DyStream</td>
+                  <td>26.55&nbsp;GB</td>
+                  <td>N/A</td>
+                  <td>N/A</td>
+                  <td>7.09</td>
+                  <td>19.90&nbsp;s</td>
+                  <td>7.14</td>
+                  <td>-0.011</td>
+                  <td>40.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>OpenAvatarChat (FlashHead Pro)</td>
+                  <td>22.76&nbsp;GB</td>
+                  <td>2.53&nbsp;s</td>
+                  <td>19.9</td>
+                  <td>6.92</td>
+                  <td>0.00&nbsp;s</td>
+                  <td>4.75</td>
+                  <td>-0.024</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>OpenAvatarChat (FlashHead Lite)</td>
+                  <td>6.19&nbsp;GB</td>
+                  <td>1.18&nbsp;s</td>
+                  <td>25.0</td>
+                  <td>6.03</td>
+                  <td>0.00&nbsp;s</td>
+                  <td>4.48</td>
+                  <td>-0.009</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>AvatarForcing</td>
+                  <td>22.58&nbsp;GB</td>
+                  <td>12.27&nbsp;s</td>
+                  <td>1.8</td>
+                  <td>5.83</td>
+                  <td>3.10&nbsp;s</td>
+                  <td>4.38</td>
+                  <td>-0.662</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>LiveTalking (MuseTalk 1.5)</td>
+                  <td>9.01&nbsp;GB</td>
+                  <td>0.11&nbsp;s</td>
+                  <td>25.0</td>
+                  <td>4.75</td>
+                  <td>0.00&nbsp;s</td>
+                  <td>2.18</td>
+                  <td>+0.002</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>SoulX-FlashTalk (14B)</td>
+                  <td>47.32&nbsp;GB</td>
+                  <td>49.85&nbsp;s</td>
+                  <td>0.6</td>
+                  <td>7.82</td>
+                  <td>0.00&nbsp;s</td>
+                  <td>3.33</td>
+                  <td>-0.018</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>SenseNova-Realita (RefA2V)</td>
+                  <td>24.34&nbsp;GB</td>
+                  <td>30.64&nbsp;s</td>
+                  <td>0.5</td>
+                  <td>7.78</td>
+                  <td>0.14&nbsp;s</td>
+                  <td>2.62</td>
+                  <td>-0.009</td>
+                  <td>0.0&nbsp;ms</td>
+                </tr>
+                <tr>
+                  <td>Vidu S3 Mini (19B+13B)</td>
+                  <td>25.74&nbsp;GB</td>
+                  <td>4.81&nbsp;s</td>
+                  <td>3.8</td>
+                  <td>6.14</td>
+                  <td>37.21&nbsp;s</td>
+                  <td>2.04</td>
+                  <td>-0.015</td>
+                  <td>83.3&nbsp;ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="qual-switch">
+            <div class="seg-tabs" role="tablist" aria-label="Qualitative comparison figures">
+              <button class="seg-tab" type="button" role="tab" id="tab-listener" aria-selected="true" aria-controls="panel-listener">
+                Active listening (126&nbsp;s)
+              </button>
+              <button class="seg-tab" type="button" role="tab" id="tab-speaker" aria-selected="false" aria-controls="panel-speaker" tabindex="-1">
+                Speech-driven speaking (F2F001)
+              </button>
+            </div>
+
+            <figure class="figure-card" id="panel-listener" role="tabpanel" aria-labelledby="tab-listener">
+              <img
+                src="./figs/fig_qualitative_listener.jpg"
+                width="1800"
+                height="960"
+                alt="Frame-by-frame qualitative comparison on 126-second active listening and long-horizon stability"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Active listening and 2-minute stability (Face p5, 126&nbsp;s).</strong> OpenVA++ maintains closed-mouth naturalness (8.46) and 2-minute visual stability (9.26) without identity drift or background hallucination.
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card" id="panel-speaker" role="tabpanel" aria-labelledby="tab-speaker" hidden>
+              <img
+                src="./figs/fig_qualitative_speaker.jpg"
+                width="1800"
+                height="960"
+                alt="Frame-by-frame qualitative comparison on speech-driven speaking F2F001"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Speech-driven speaking (F2F001).</strong> OpenVA++ achieves the highest perceptual clarity (7.50) and speaking naturalness (7.03) among single-GPU real-time baselines at 25&nbsp;fps.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Citation -->
+      <section class="section" id="citation" aria-labelledby="citation-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-header__title" id="citation-heading">Citation</h2>
+          </div>
+
+          <div class="citation-box">
+            <div class="citation-box__head">
+              <span class="citation-box__label">BibTeX</span>
+              <div class="citation-box__actions">
+                <span class="citation-box__status" id="copyStatus" aria-live="polite"></span>
+                <button class="ctrl-btn" type="button" id="copyBibtex">Copy BibTeX</button>
+              </div>
+            </div>
+            <pre><code id="bibtexCode">@article{openva_plus2026,
+  title   = {OpenVA++: Toward Efficient and Natural Full-Duplex Audiovisual Dialogue},
+  author  = {Anonymous Authors},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) Submission},
+  year    = {2026}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>OpenVA++ Research Preview</span>
+        <div class="footer__links">
+          <a href="https://github.com/XinchengSun/OpenVA-Dialogue" target="_blank" rel="noopener noreferrer">OpenVA-Dialogue</a>
+          <a href="https://github.com/Aent-8/Openva-Dialogue-GPT-Live" target="_blank" rel="noopener noreferrer">GPT-Live Runtime</a>
+          <a href="https://github.com/XinchengSun/closed-avatar-eval-kit" target="_blank" rel="noopener noreferrer">Eval Kit</a>
+          <a href="https://huggingface.co/datasets/xinxin713/openva-listener-494" target="_blank" rel="noopener noreferrer">Listener-494</a>
+          <a href="#main">Top</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="modal" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal__panel">
+        <div class="modal__bar">
+          <span class="modal__title" id="modalTitle">Preview</span>
+          <button class="ctrl-btn ctrl-btn--dark" type="button" id="modalClose">Close</button>
+        </div>
+        <video class="modal__video" id="modalVideo" poster="./posters/alan_turing.jpg" controls playsinline></video>
+      </div>
+    </div>
+
+    <script>
+      window.hallmarkSlots = (m) => {
+        for (const [k, v] of Object.entries(m)) {
+          const s = document.querySelector(`[data-slot="${k}"]`);
+          if (!s) continue;
+          const im = new Image();
+          im.src = typeof v === 'string' ? v : v.src;
+          im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+          s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+          s.prepend(im);
+        }
+      };
+      document.querySelectorAll('[data-slot] img').forEach((i) => {
+        if (i.complete && !i.naturalWidth) i.remove();
+        else i.addEventListener('error', () => i.remove(), { once: true });
+      });
+    </script>
+    <script src="./app.js"></script>
+  </body>
+</html>
