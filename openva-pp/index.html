@@ -94,7 +94,8 @@
               class="hero-demo__stage"
               data-slot="hero-third-person"
               data-kind="product"
-              data-alt="Main third-person full-duplex live conversation recording running on a single RTX 4090"
+              data-alt="Main third-person full-duplex live conversation recording running on a single RTX 4090 alongside live nvidia-smi VRAM and FPS telemetry"
+              data-expected-video="./recordings/hero_full_duplex.mp4"
               data-video=""
             >
               <div class="hero-demo__layout">
@@ -121,22 +122,22 @@
                   <div>
                     <div class="hero-demo__panel-title">Main third-person demo slot</div>
                     <p class="hero-demo__panel-desc">
-                      Reserved for the unedited over-the-shoulder recording showing live listening, speaking, and barge-in on one desktop GPU.
+                      Reserved for the unedited over-the-shoulder recording showing live listening, speaking, and barge-in alongside real-time <code>nvidia-smi</code> VRAM and FPS telemetry on one GPU.
                     </p>
                   </div>
                   <dl class="spec-list">
-                    <div><dt>Full-stack peak</dt><dd>12&nbsp;GB</dd></div>
-                    <div><dt>Renderer peak</dt><dd>2.89&nbsp;GB</dd></div>
+                    <div><dt>Full-stack VRAM</dt><dd>9.79&nbsp;GB (&le;12&nbsp;GB)</dd></div>
+                    <div><dt>Renderer VRAM</dt><dd>2.89&nbsp;GB</dd></div>
                     <div><dt>Delivered rate</dt><dd>25.0&nbsp;fps</dd></div>
+                    <div><dt>Render TTFF / E2E</dt><dd>0.03&nbsp;s / 1.19&nbsp;s</dd></div>
                     <div><dt>Engine stop</dt><dd>1.1&nbsp;ms</dd></div>
-                    <div><dt>False mouth open</dt><dd>0.00&nbsp;s</dd></div>
                   </dl>
                 </div>
               </div>
             </div>
             <figcaption class="hero-demo__bar">
               <span class="hero-demo__caption">
-                Slot <code>hero-third-person</code>: drop <code>recordings/hero_full_duplex.mp4</code> to replace this preview with the main camera recording.
+                Slot <code>hero-third-person</code>: drop <code>recordings/hero_full_duplex.mp4</code> (third-person dialogue + live <code>nvidia-smi</code> &amp; FPS overlay) to replace this preview.
               </span>
               <div class="hero-demo__controls">
                 <button class="ctrl-btn" type="button" data-loop-toggle>Play</button>
@@ -153,7 +154,7 @@
           <div class="section-header">
             <h2 class="section-header__title" id="live-heading">Third-person live demonstrations</h2>
             <p class="section-header__sub">
-              Four planned desk-camera recordings isolating our core full-duplex capabilities in real time.
+              Four planned desk-camera recordings isolating active listening, graceful barge-in, zero-shot customization, and single-GPU efficiency &amp; real-time endurance.
             </p>
           </div>
 
@@ -161,13 +162,14 @@
             <article class="highlight-card tone-teal">
               <div class="highlight-card__head">
                 <h3 class="highlight-card__title">Active listening (RGLA)</h3>
-                <span class="highlight-card__slot">live-listening</span>
+                <span class="highlight-card__slot">live_listening.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-listening"
                 data-kind="product"
                 data-alt="Third-person recording demonstrating active listening with natural blinks and zero lip bleed"
+                data-expected-video="./recordings/live_listening.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
@@ -207,13 +209,14 @@
             <article class="highlight-card tone-cobalt">
               <div class="highlight-card__head">
                 <h3 class="highlight-card__title">Graceful barge-in</h3>
-                <span class="highlight-card__slot">live-bargein</span>
+                <span class="highlight-card__slot">live_bargein.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-bargein"
                 data-kind="product"
                 data-alt="Third-person recording demonstrating mid-sentence user interruption with immediate stop"
+                data-expected-video="./recordings/live_bargein.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
@@ -253,13 +256,14 @@
             <article class="highlight-card tone-crimson">
               <div class="highlight-card__head">
                 <h3 class="highlight-card__title">Zero-shot avatar and voice</h3>
-                <span class="highlight-card__slot">live-custom</span>
+                <span class="highlight-card__slot">live_custom.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-custom"
                 data-kind="product"
                 data-alt="Third-person recording showing single portrait image and voice reference onboarding"
+                data-expected-video="./recordings/live_custom.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
@@ -286,25 +290,26 @@
 
             <article class="highlight-card tone-ochre">
               <div class="highlight-card__head">
-                <h3 class="highlight-card__title">Single-GPU endurance</h3>
-                <span class="highlight-card__slot">live-endurance</span>
+                <h3 class="highlight-card__title">Single-GPU efficiency &amp; real-time</h3>
+                <span class="highlight-card__slot">live_efficiency.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-endurance"
                 data-kind="product"
-                data-alt="Third-person recording of a three-minute live session on one RTX 4090 alongside GPU telemetry"
+                data-alt="Third-person recording showing live nvidia-smi VRAM (9.79 GB full stack / 2.89 GB renderer), 25.0 fps throughput, 1.19 s E2E latency, and a three-minute zero-drift session on one RTX 4090"
+                data-expected-video="./recordings/live_efficiency.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
                   <div
                     class="highlight-card__video-box"
                     data-open-modal="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4"
-                    data-modal-title="Long-horizon endurance preview"
+                    data-modal-title="Single-GPU efficiency &amp; real-time preview"
                     data-modal-poster="./posters/english_girl_1_long.jpg"
                     role="button"
                     tabindex="0"
-                    aria-label="Preview long-horizon endurance video"
+                    aria-label="Preview single-GPU efficiency and real-time video"
                   >
                     <video
                       data-src="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4"
@@ -317,16 +322,16 @@
                   </div>
                   <div class="highlight-card__stats">
                     <dl class="spec-list">
-                      <div><dt>Hardware</dt><dd>1&times;RTX 4090</dd></div>
-                      <div><dt>Full stack</dt><dd>Within 12&nbsp;GB</dd></div>
-                      <div><dt>180&nbsp;s drift</dt><dd>0.0&nbsp;ms</dd></div>
-                      <div><dt>Stalls</dt><dd>0</dd></div>
+                      <div><dt>Full / renderer</dt><dd>9.79 / 2.89&nbsp;GB</dd></div>
+                      <div><dt>TTFF / E2E</dt><dd>0.03&nbsp;s / 1.19&nbsp;s</dd></div>
+                      <div><dt>Delivered rate</dt><dd>25.0&nbsp;fps</dd></div>
+                      <div><dt>180&nbsp;s drift / stalls</dt><dd>0.0&nbsp;ms / 0</dd></div>
                     </dl>
                   </div>
                 </div>
               </div>
               <div class="highlight-card__foot">
-                Three-minute multi-turn conversation running at steady 25&nbsp;fps with bounded sliding-window memory.
+                Live <code>nvidia-smi</code> and FPS telemetry over a three-minute session on one RTX&nbsp;4090 &mdash; under 12&nbsp;GB (vs. 47&ndash;154&nbsp;GB multi-GPU DiTs) with zero drift.
               </div>
             </article>
           </div>
@@ -339,7 +344,7 @@
           <div class="section-header">
             <h2 class="section-header__title" id="walkthrough-heading">Paper walkthrough video</h2>
             <p class="section-header__sub">
-              Dedicated slot for our narrated paper presentation covering motivation, RGLA, single-GPU infra, and ablations.
+              Dedicated slot (<code>recordings/paper_walkthrough.mp4</code>) for our narrated presentation covering motivation, RGLA, single-GPU infra, and ablations.
             </p>
           </div>
 
@@ -349,6 +354,7 @@
               data-slot="paper-walkthrough"
               data-kind="product"
               data-alt="Narrated five-minute paper walkthrough video explaining OpenVA++ architecture and benchmarks"
+              data-expected-video="./recordings/paper_walkthrough.mp4"
               data-video=""
             >
               <div class="walkthrough-card__poster">

@@ -195,10 +195,10 @@
   /* Drop-in API:
    * window.openVAVideos({
    *   'hero-third-person': './recordings/hero_full_duplex.mp4',
-   *   'live-listening':    './recordings/01_active_listening.mp4',
-   *   'live-bargein':      './recordings/02_graceful_bargein.mp4',
-   *   'live-custom':       './recordings/03_instant_customization.mp4',
-   *   'live-endurance':    './recordings/04_single_gpu_endurance.mp4',
+   *   'live-listening':    './recordings/live_listening.mp4',
+   *   'live-bargein':      './recordings/live_bargein.mp4',
+   *   'live-custom':       './recordings/live_custom.mp4',
+   *   'live-endurance':    './recordings/live_efficiency.mp4',
    *   'paper-walkthrough': './recordings/paper_walkthrough.mp4',
    * });
    */
