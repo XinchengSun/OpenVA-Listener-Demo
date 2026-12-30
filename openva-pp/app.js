@@ -190,6 +190,9 @@
     v.playsInline = true;
     v.preload = 'metadata';
     stage.appendChild(v);
+    if (slotName === 'hero-third-person' && heroToggle) {
+      heroToggle.hidden = true;
+    }
   }
 
   /* Drop-in API:

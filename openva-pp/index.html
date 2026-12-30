@@ -88,41 +88,36 @@
             </p>
           </div>
 
-          <!-- Hero Centerpiece: Primary Third-Person Full-Duplex Recording Slot -->
+          <!-- Hero Centerpiece: SLOT 01 — Primary Third-Person Full-Duplex Recording Slot -->
           <figure class="hero-demo" data-loop>
             <div
               class="hero-demo__stage"
               data-slot="hero-third-person"
               data-kind="product"
-              data-alt="Main third-person full-duplex live conversation recording running on a single RTX 4090 alongside live nvidia-smi VRAM and FPS telemetry"
+              data-alt="SLOT 01: Main third-person full-duplex live conversation recording running on one RTX 4090 alongside live nvidia-smi VRAM and FPS telemetry"
               data-expected-video="./recordings/hero_full_duplex.mp4"
               data-video=""
             >
               <div class="hero-demo__layout">
-                <div
-                  class="hero-demo__camera"
-                  data-open-modal="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
-                  data-modal-title="Full-duplex session preview (Alan Turing)"
-                  data-modal-poster="./posters/alan_turing.jpg"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Open full-duplex preview video"
-                >
-                  <video
-                    id="heroVideo"
-                    src="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
-                    poster="./posters/alan_turing.jpg"
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                  ></video>
+                <div class="hero-demo__camera" aria-label="Empty recording slot 01: hero full-duplex third-person video">
+                  <div class="slot-empty">
+                    <svg class="slot-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <rect x="2.5" y="5.5" width="14" height="13" rx="2" />
+                      <path d="M16.5 10l5-3v10l-5-3z" />
+                    </svg>
+                    <span class="slot-empty__tag">SLOT 01 &middot; PENDING RECORDING</span>
+                    <div class="slot-empty__title">Third-person full-duplex + live GPU telemetry</div>
+                    <p class="slot-empty__spec">
+                      Unedited over-the-shoulder desk-camera video (45&ndash;60&nbsp;s, 1080p) showing live listening, speaking, and barge-in on 1&times;RTX&nbsp;4090 with real-time <code>nvidia-smi</code> (&le;12&nbsp;GB) &amp; FPS overlay visible on screen.
+                    </p>
+                    <code class="slot-empty__file">openva-pp/recordings/hero_full_duplex.mp4</code>
+                  </div>
                 </div>
                 <div class="hero-demo__panel">
                   <div>
-                    <div class="hero-demo__panel-title">Main third-person demo slot</div>
+                    <div class="hero-demo__panel-title">Slot 01 &middot; Main third-person demo</div>
                     <p class="hero-demo__panel-desc">
-                      Reserved for the unedited over-the-shoulder recording showing live listening, speaking, and barge-in alongside real-time <code>nvidia-smi</code> VRAM and FPS telemetry on one GPU.
+                      Reserved empty slot for our flagship full-duplex recording. Drop the MP4 below and set <code>data-video</code> to publish.
                     </p>
                   </div>
                   <dl class="spec-list">
@@ -137,59 +132,52 @@
             </div>
             <figcaption class="hero-demo__bar">
               <span class="hero-demo__caption">
-                Slot <code>hero-third-person</code>: drop <code>recordings/hero_full_duplex.mp4</code> (third-person dialogue + live <code>nvidia-smi</code> &amp; FPS overlay) to replace this preview.
+                <strong>SLOT 01</strong> (<code>hero-third-person</code>) &rarr; <code>openva-pp/recordings/hero_full_duplex.mp4</code> &middot; Over-the-shoulder full-duplex + live <code>nvidia-smi</code> &amp; FPS overlay.
               </span>
               <div class="hero-demo__controls">
-                <button class="ctrl-btn" type="button" data-loop-toggle>Play</button>
-                <button class="ctrl-btn" type="button" id="heroMuteToggle" aria-pressed="true">Unmute</button>
+                <button class="ctrl-btn" type="button" data-loop-toggle disabled aria-disabled="true">Awaiting MP4</button>
               </div>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- Region 1: Third-Person Highlight Demonstrations (Compact 2x2 Planned Grid) -->
+      <!-- Region 1: Third-Person Highlight Demonstrations (SLOTS 02–05, Compact 2x2 Empty Recording Grid) -->
       <section class="section section--alt" id="live-demos" aria-labelledby="live-heading">
         <div class="container">
           <div class="section-header">
             <h2 class="section-header__title" id="live-heading">Third-person live demonstrations</h2>
             <p class="section-header__sub">
-              Four planned desk-camera recordings isolating active listening, graceful barge-in, zero-shot customization, and single-GPU efficiency &amp; real-time endurance.
+              Four reserved recording slots (<strong>SLOT 02&ndash;05</strong>) isolating active listening, graceful barge-in, zero-shot customization, and single-GPU efficiency &amp; real-time endurance.
             </p>
           </div>
 
           <div class="highlights-grid">
             <article class="highlight-card tone-teal">
               <div class="highlight-card__head">
-                <h3 class="highlight-card__title">Active listening (RGLA)</h3>
+                <h3 class="highlight-card__title">02 &middot; Active listening (RGLA)</h3>
                 <span class="highlight-card__slot">live_listening.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-listening"
                 data-kind="product"
-                data-alt="Third-person recording demonstrating active listening with natural blinks and zero lip bleed"
+                data-alt="SLOT 02: Third-person recording demonstrating active listening with natural blinks and zero lip bleed"
                 data-expected-video="./recordings/live_listening.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
-                  <div
-                    class="highlight-card__video-box"
-                    data-open-modal="https://openvadialogue.github.io/video20_seedvr2/british_young_woman_seedvr2.mp4"
-                    data-modal-title="Active listening preview"
-                    data-modal-poster="./posters/british_young_woman.jpg"
-                    role="button"
-                    tabindex="0"
-                    aria-label="Preview active listening video"
-                  >
-                    <video
-                      data-src="https://openvadialogue.github.io/video20_seedvr2/british_young_woman_seedvr2.mp4"
-                      poster="./posters/british_young_woman.jpg"
-                      muted
-                      loop
-                      playsinline
-                      preload="none"
-                    ></video>
+                  <div class="highlight-card__video-box" aria-label="Empty recording slot 02: active listening">
+                    <div class="slot-empty slot-empty--compact">
+                      <svg class="slot-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="2.5" y="5.5" width="14" height="13" rx="2" />
+                        <path d="M16.5 10l5-3v10l-5-3z" />
+                      </svg>
+                      <span class="slot-empty__tag">SLOT 02 &middot; EMPTY</span>
+                      <div class="slot-empty__title">Active listening clip</div>
+                      <p class="slot-empty__spec">30&ndash;60&nbsp;s continuous user speech; natural blinks, subtle nods, closed mouth.</p>
+                      <code class="slot-empty__file">recordings/live_listening.mp4</code>
+                    </div>
                   </div>
                   <div class="highlight-card__stats">
                     <dl class="spec-list">
@@ -202,41 +190,35 @@
                 </div>
               </div>
               <div class="highlight-card__foot">
-                Continuous user speech while the avatar responds with natural blinks, nods, and closed-mouth stability.
+                <strong>SLOT 02</strong> (<code>live-listening</code>): continuous user speech while the avatar responds with natural blinks, nods, and closed-mouth stability.
               </div>
             </article>
 
             <article class="highlight-card tone-cobalt">
               <div class="highlight-card__head">
-                <h3 class="highlight-card__title">Graceful barge-in</h3>
+                <h3 class="highlight-card__title">03 &middot; Graceful barge-in</h3>
                 <span class="highlight-card__slot">live_bargein.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-bargein"
                 data-kind="product"
-                data-alt="Third-person recording demonstrating mid-sentence user interruption with immediate stop"
+                data-alt="SLOT 03: Third-person recording demonstrating mid-sentence user interruption with immediate stop"
                 data-expected-video="./recordings/live_bargein.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
-                  <div
-                    class="highlight-card__video-box"
-                    data-open-modal="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
-                    data-modal-title="Graceful barge-in preview"
-                    data-modal-poster="./posters/alan_turing.jpg"
-                    role="button"
-                    tabindex="0"
-                    aria-label="Preview graceful barge-in video"
-                  >
-                    <video
-                      data-src="https://openvadialogue.github.io/video20_seedvr2/alan_turing_seedvr2.mp4"
-                      poster="./posters/alan_turing.jpg"
-                      muted
-                      loop
-                      playsinline
-                      preload="none"
-                    ></video>
+                  <div class="highlight-card__video-box" aria-label="Empty recording slot 03: graceful barge-in">
+                    <div class="slot-empty slot-empty--compact">
+                      <svg class="slot-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="2.5" y="5.5" width="14" height="13" rx="2" />
+                        <path d="M16.5 10l5-3v10l-5-3z" />
+                      </svg>
+                      <span class="slot-empty__tag">SLOT 03 &middot; EMPTY</span>
+                      <div class="slot-empty__title">Mid-sentence barge-in</div>
+                      <p class="slot-empty__spec">2&ndash;3 live interruptions; instant stop, 0.40&nbsp;s fade tail, immediate listening transition.</p>
+                      <code class="slot-empty__file">recordings/live_bargein.mp4</code>
+                    </div>
                   </div>
                   <div class="highlight-card__stats">
                     <dl class="spec-list">
@@ -249,28 +231,34 @@
                 </div>
               </div>
               <div class="highlight-card__foot">
-                Mid-sentence interruption stops speech with a 0.40&nbsp;s half-cosine tail while keeping motion history continuous.
+                <strong>SLOT 03</strong> (<code>live-bargein</code>): mid-sentence interruption stops speech cleanly with a 0.40&nbsp;s half-cosine tail and continuous motion history.
               </div>
             </article>
 
             <article class="highlight-card tone-crimson">
               <div class="highlight-card__head">
-                <h3 class="highlight-card__title">Zero-shot avatar and voice</h3>
+                <h3 class="highlight-card__title">04 &middot; Zero-shot avatar &amp; voice</h3>
                 <span class="highlight-card__slot">live_custom.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-custom"
                 data-kind="product"
-                data-alt="Third-person recording showing single portrait image and voice reference onboarding"
+                data-alt="SLOT 04: Third-person recording showing single portrait image and voice reference onboarding"
                 data-expected-video="./recordings/live_custom.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
-                  <div class="highlight-card__video-box">
-                    <div class="highlight-card__pair">
-                      <img src="./posters/young_woman_2.jpg" width="512" height="512" alt="Reference portrait one" loading="lazy" />
-                      <img src="./posters/twilight_garden_designer.jpg" width="512" height="512" alt="Reference portrait two" loading="lazy" />
+                  <div class="highlight-card__video-box" aria-label="Empty recording slot 04: zero-shot customization">
+                    <div class="slot-empty slot-empty--compact">
+                      <svg class="slot-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="2.5" y="5.5" width="14" height="13" rx="2" />
+                        <path d="M16.5 10l5-3v10l-5-3z" />
+                      </svg>
+                      <span class="slot-empty__tag">SLOT 04 &middot; EMPTY</span>
+                      <div class="slot-empty__title">Instant customization</div>
+                      <p class="slot-empty__spec">Upload 1 portrait + short voice clip (MeanVC&nbsp;2) and launch live dialogue with zero retraining.</p>
+                      <code class="slot-empty__file">recordings/live_custom.mp4</code>
                     </div>
                   </div>
                   <div class="highlight-card__stats">
@@ -284,41 +272,35 @@
                 </div>
               </div>
               <div class="highlight-card__foot">
-                Upload one frontal portrait and a short voice reference to launch customized full-duplex dialogue immediately.
+                <strong>SLOT 04</strong> (<code>live-custom</code>): upload one frontal portrait and a short voice reference to launch customized full-duplex dialogue immediately.
               </div>
             </article>
 
             <article class="highlight-card tone-ochre">
               <div class="highlight-card__head">
-                <h3 class="highlight-card__title">Single-GPU efficiency &amp; real-time</h3>
+                <h3 class="highlight-card__title">05 &middot; Single-GPU &amp; real-time</h3>
                 <span class="highlight-card__slot">live_efficiency.mp4</span>
               </div>
               <div
                 class="highlight-card__stage"
                 data-slot="live-endurance"
                 data-kind="product"
-                data-alt="Third-person recording showing live nvidia-smi VRAM (9.79 GB full stack / 2.89 GB renderer), 25.0 fps throughput, 1.19 s E2E latency, and a three-minute zero-drift session on one RTX 4090"
+                data-alt="SLOT 05: Third-person recording showing live nvidia-smi VRAM (9.79 GB full stack / 2.89 GB renderer), 25.0 fps throughput, 1.19 s E2E latency, and a three-minute zero-drift session on one RTX 4090"
                 data-expected-video="./recordings/live_efficiency.mp4"
                 data-video=""
               >
                 <div class="highlight-card__preview">
-                  <div
-                    class="highlight-card__video-box"
-                    data-open-modal="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4"
-                    data-modal-title="Single-GPU efficiency &amp; real-time preview"
-                    data-modal-poster="./posters/english_girl_1_long.jpg"
-                    role="button"
-                    tabindex="0"
-                    aria-label="Preview single-GPU efficiency and real-time video"
-                  >
-                    <video
-                      data-src="https://openvadialogue.github.io/video20_seedvr2/english_girl_1_long_seedvr2.mp4"
-                      poster="./posters/english_girl_1_long.jpg"
-                      muted
-                      loop
-                      playsinline
-                      preload="none"
-                    ></video>
+                  <div class="highlight-card__video-box" aria-label="Empty recording slot 05: single-GPU efficiency and real-time">
+                    <div class="slot-empty slot-empty--compact">
+                      <svg class="slot-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="2.5" y="5.5" width="14" height="13" rx="2" />
+                        <path d="M16.5 10l5-3v10l-5-3z" />
+                      </svg>
+                      <span class="slot-empty__tag">SLOT 05 &middot; EMPTY</span>
+                      <div class="slot-empty__title">VRAM, FPS &amp; 3-min run</div>
+                      <p class="slot-empty__spec">Live <code>nvidia-smi</code> (&le;12&nbsp;GB) + 25&nbsp;fps &amp; latency HUD across a continuous 180&nbsp;s session.</p>
+                      <code class="slot-empty__file">recordings/live_efficiency.mp4</code>
+                    </div>
                   </div>
                   <div class="highlight-card__stats">
                     <dl class="spec-list">
@@ -331,20 +313,20 @@
                 </div>
               </div>
               <div class="highlight-card__foot">
-                Live <code>nvidia-smi</code> and FPS telemetry over a three-minute session on one RTX&nbsp;4090 &mdash; under 12&nbsp;GB (vs. 47&ndash;154&nbsp;GB multi-GPU DiTs) with zero drift.
+                <strong>SLOT 05</strong> (<code>live-endurance</code>): live <code>nvidia-smi</code> &amp; FPS telemetry over a 180&nbsp;s session on 1&times;RTX&nbsp;4090 &mdash; under 12&nbsp;GB (vs. 47&ndash;154&nbsp;GB multi-GPU DiTs).
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Region 2: Dedicated Paper Walkthrough Video -->
+      <!-- Region 2: SLOT 06 — Dedicated Paper Walkthrough Video -->
       <section class="section" id="paper-video" aria-labelledby="walkthrough-heading">
         <div class="container">
           <div class="section-header">
             <h2 class="section-header__title" id="walkthrough-heading">Paper walkthrough video</h2>
             <p class="section-header__sub">
-              Dedicated slot (<code>recordings/paper_walkthrough.mp4</code>) for our narrated presentation covering motivation, RGLA, single-GPU infra, and ablations.
+              Reserved empty slot (<strong>SLOT 06</strong> &rarr; <code>recordings/paper_walkthrough.mp4</code>) for our narrated 5-minute paper presentation.
             </p>
           </div>
 
@@ -353,18 +335,23 @@
               class="walkthrough-card__stage"
               data-slot="paper-walkthrough"
               data-kind="product"
-              data-alt="Narrated five-minute paper walkthrough video explaining OpenVA++ architecture and benchmarks"
+              data-alt="SLOT 06: Narrated five-minute paper walkthrough video explaining OpenVA++ architecture and benchmarks"
               data-expected-video="./recordings/paper_walkthrough.mp4"
               data-video=""
             >
               <div class="walkthrough-card__poster">
-                <img
-                  src="./figs/fig2_architecture.png"
-                  width="1800"
-                  height="1000"
-                  alt="OpenVA++ training RGLA and single-GPU 12 GB full-duplex architecture overview"
-                  loading="lazy"
-                />
+                <div class="slot-empty slot-empty--light">
+                  <svg class="slot-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+                    <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span class="slot-empty__tag">SLOT 06 &middot; PENDING RECORDING</span>
+                  <div class="slot-empty__title">Narrated 5-minute paper walkthrough video</div>
+                  <p class="slot-empty__spec">
+                    Screen-recorded narrated slide &amp; demo walkthrough matching the four chapters below: Motivation (00:00), RGLA Training (01:20), 12&nbsp;GB Runtime (03:10), and 18-Baseline Benchmarks &amp; Ablations (04:40).
+                  </p>
+                  <code class="slot-empty__file">openva-pp/recordings/paper_walkthrough.mp4</code>
+                </div>
               </div>
             </div>
             <ol class="walkthrough-chapters" aria-label="Paper presentation outline">
